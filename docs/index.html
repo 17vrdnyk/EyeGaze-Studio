@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c2030">
+<meta name="description" content="Explore EyeGaze Studio, a student research prototype for controlling a pointer with a single eye camera, an ESP32 and an MPU6050. Practice the calibration pattern and follow the Windows build guide.">
+<title>EyeGaze Studio · Wearable gaze control</title>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav class="wrap" aria-label="Project">
+    <a class="brand" href="#main"><svg width="38" height="30" viewBox="0 0 38 30" fill="none" aria-hidden="true"><path d="M1 15Q19 -7 37 15Q19 37 1 15Z" stroke="currentColor" stroke-width="2.4"/><circle cx="19" cy="15" r="6" fill="currentColor"/></svg>EyeGaze Studio</a>
+    <a href="#method">Calibration</a><a href="#setup">Windows setup</a><a class="source" href="https://github.com/17vrdnyk/EyeGaze-Studio">GitHub ↗</a>
+  </nav>
+</header>
+<main id="main">
+  <div class="dark">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker"><i></i> Wearable tech &nbsp;/&nbsp; Research prototype</p>
+        <h1>A cursor that<br>follows <em>your eyes.</em></h1>
+        <p class="lead">One camera tracks your eye. A motion sensor follows your head. Together they help you point, then click with a steady gaze or a tilt.</p>
+        <div class="actions"><a class="btn" href="#setup">Build the glasses <span>↓</span></a><a href="#method">Try the pattern →</a></div>
+      </div>
+      <figure>
+        <img src="frame.svg" width="620" height="412" alt="Concept drawing of a wearable frame with an inward eye camera under one lens and an MPU6050 on the temple.">
+        <figcaption>Fig. 01 &nbsp; / &nbsp; Concept sketch <span>USB camera &nbsp;+&nbsp; ESP32</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <section id="method" class="wrap split">
+    <div>
+      <p class="kicker">01 &nbsp;/&nbsp; Calibration lab</p>
+      <h2>Where are you looking?</h2>
+      <p>The camera sees the pupil relative to the frame. Studio learns how that movement maps to a measured screen, then uses head rotation to update the pointer.</p>
+      <div class="modes" role="group" aria-label="Select a calibration stage">
+        <button type="button" data-stage="fit" aria-pressed="true">13 · Train</button>
+        <button type="button" data-stage="check" aria-pressed="false">5 · Check</button>
+        <button type="button" data-stage="align" aria-pressed="false">3 · Realign</button>
+      </div>
+      <p id="explain" aria-live="polite">Look at the targets in order. Each one gives the model a known location to associate with a stable pupil position.</p>
+      <a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Blueprint.md">See the math and sensor limits ↗</a>
+    </div>
+    <div class="lab">
+      <div class="readout"><strong id="count">Target 01 / 13</strong><span id="position"></span></div>
+      <div id="board" role="group" aria-label="Choose a target to explore the pattern"><noscript>Enable JavaScript for the interactive target preview.</noscript></div>
+      <div class="controls"><div><button id="prev" aria-label="Previous target">←</button><button id="next">Next target →</button></div><small>Preview only<br>No camera access</small></div>
+    </div>
+  </section>
+  <section class="studio">
+    <div class="wrap split">
+      <a href="Dashboard.png" class="shot" aria-label="Enlarge the synthetic dashboard screenshot"><img src="Dashboard.png" loading="lazy" width="1410" height="1019" alt="The local dashboard displaying an artificial eye, orientation, tracking status and pointer preview"></a>
+      <div>
+        <p class="kicker">02 &nbsp;/&nbsp; Local dashboard</p>
+        <h2>See what the sensors see.</h2>
+        <p>Start in Simulation. The synthetic eye on this dashboard lets you rehearse the entire calibration without wearing the frame or moving your mouse.</p>
+        <p>With the glasses connected, check the pupil outline at each corner. Turn, nod and tilt separately to check the three motion axes.</p>
+        <p><strong>Changed seats?</strong> A gyro measures rotation. It cannot tell how far your chair moved. Select <b>Realign seat</b> and follow three targets, then pass the five-point check again.</p>
+        <a href="https://github.com/17vrdnyk/EyeGaze-Studio#try-the-demo">Run the local demo ↗</a>
+      </div>
+    </div>
+  </section>
+  <section id="setup" class="wrap setup">
+    <div>
+      <p class="kicker">03 &nbsp;/&nbsp; Windows setup</p>
+      <h2>From firmware to first click.</h2>
+      <p>Use one Windows PC, its primary display and two USB data connections. Bluetooth can wait until the first test passes.</p>
+      <a class="btn" href="https://github.com/17vrdnyk/EyeGaze-Studio/archive/refs/heads/main.zip">Download ZIP <span>↓</span></a>
+      <p><a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Windows.md">Open the full bench guide ↗</a></p>
+      <p class="note">This public site demonstrates the sequence. Hardware control runs in the downloaded app.</p>
+    </div>
+    <div class="steps">
+      <details open><summary>01 &nbsp; Check the hardware</summary>
+        <p>Confirm a classic ESP32 Dev Module. Disconnect power. Use common GND, SDA on GPIO21, SCL on GPIO22 and AD0 low for 0x68. Check the breakout supports 3.3 V power and logic before connecting 3V3.</p>
+        <p>Keep unverified infrared emitters off. Connect the camera and ESP32 separately to your PC. Keep the frame off your face during wiring and testing.</p>
+        <a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Hardware.md">Read the hardware checklist ↗</a>
+      </details>
+      <details><summary>02 &nbsp; Prepare Windows</summary>
+        <p>Install 64-bit Python 3.12. Extract the ZIP. Open PowerShell in the folder with Setup.cmd. Run one line at a time and wait for the tests to pass.</p>
+        <pre><code>.\Setup.cmd
+.\.venv\Scripts\python.exe -m pip install platformio==6.2.0</code></pre>
+        <p>List ports once with the ESP32 unplugged and once after connecting it. Verify the new USB port by unplugging it again. Ignore Bluetooth ports. Reconnect and compile.</p>
+        <pre><code>.\.venv\Scripts\pio.exe device list</code></pre>
+        <pre><code>.\.venv\Scripts\pio.exe run -d firmware -e esp32dev</code></pre>
+      </details>
+      <details><summary>03 &nbsp; Flash and inspect the stream</summary>
+        <p>Back up your existing sketch. Upload replaces it. Close Studio and any serial monitor. Enter the verified USB port to prepare the two commands. Run each in PowerShell after checking the previous step succeeded.</p>
+        <label for="port">ESP32 USB port</label> <input id="port" autocomplete="off" spellcheck="false" maxlength="7" placeholder="COM…" aria-describedby="status">
+        <p class="note" id="status" aria-live="polite">Use the port that appeared in step 2.</p>
+        <div id="commands" hidden>
+          <pre><code id="upload"></code></pre>
+          <pre><code id="monitor"></code></pre>
+        </div>
+        <p>Check for seven comma-separated values. Gently rotate the board and watch the final three values change. Press Ctrl+C to close the monitor.</p>
+        <a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Windows.md#4-flash-once-and-check-raw-readings">Upload and boot instructions ↗</a>
+      </details>
+      <details><summary>04 &nbsp; Connect and calibrate</summary>
+        <p>Launch <strong>Open Dashboard.cmd</strong>. Set the inward camera index and USB port, verify signed axes and enter the lit screen dimensions, eye offsets and viewing distance in mm. Choose Preview only with clicks Off. Apply, face forward, connect and hold still for 150 readings.</p>
+        <p>Check the pupil and motion charts. Run <strong>Calibrate · 13 points</strong> full screen, then follow five check dots. If the check fails, inspect focus, frame fit and measurements before training again.</p>
+        <a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Windows.md#6-fit-the-glasses-measure-and-connect">Settings and acceptance checks ↗</a>
+      </details>
+      <details><summary>05 &nbsp; Test the pointer safely</summary>
+        <p>After validation passes, select Windows and keep clicks Off. Apply. Open a blank editor. Look steadily at the display for 0.4 seconds. Press <kbd>F8</kbd> to arm. Test <kbd>Esc</kbd> to pause before enabling clicks.</p>
+        <p>Try Dwell on one large harmless target. The default hold is 1.25 seconds. Pause before changing settings. End the session to release both devices.</p>
+        <a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Troubleshooting.md">Diagnose a fault ↗</a>
+      </details>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><strong>EyeGaze Studio</strong><a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/Validation.md">Test record</a><a href="https://github.com/17vrdnyk/EyeGaze-Studio/blob/main/docs/References.md">References</a><a href="https://github.com/17vrdnyk/EyeGaze-Studio">Source ↗</a></div></footer>
+</body></html>

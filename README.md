@@ -4,7 +4,11 @@
 
 EyeGaze Studio is a wearable gaze-control research prototype. A small camera faces the eye. An MPU6050 follows head turns. Together they let the wearer steer a pointer and select an item by tilting their head or holding a gaze.
 
-**[Try the demo](#try-the-demo)** · **[Build the glasses](docs/Hardware.md)** · **[Calibrate](docs/Setup.md)** · **[Read the method](docs/Blueprint.md)** · **[Troubleshoot](docs/Troubleshooting.md)**
+**[Explore the project](https://17vrdnyk.github.io/EyeGaze-Studio/)** · **[Flash the ESP32 and control a Windows PC](docs/Windows.md)** · **[Run the simulation](#try-the-demo)** · **[Troubleshoot](docs/Troubleshooting.md)**
+
+**Start with one PC.** Plug the inward USB camera and ESP32 into separate USB ports. Connect the MPU6050 to the ESP32 over I²C. The Windows app can move the primary display’s pointer directly. You can add a paired Bluetooth receiver later.
+
+[Wiring and frame design](docs/Hardware.md) · [Pi and paired displays](docs/Setup.md) · [Research method](docs/Blueprint.md) · [Test record](docs/Validation.md)
 
 ![Local dashboard showing a generated eye, its detected pupil, gaze target, orientation and estimated seat position](docs/Dashboard.png)
 
@@ -50,6 +54,16 @@ flowchart TD
 
 The camera and ESP32 connect to a computer or Raspberry Pi for processing. The dashboard runs on the processor's loopback interface. A second device can receive mouse reports over Bluetooth. No network service is required during normal use.
 
+### Follow one frame through the system
+
+1. **Find the pupil.** [Camera capture](eyegaze/cameras.py) supplies a frame. The [Orlosky detector](eyegaze/orlosky.py) searches dark patches, refines the outline and checks contrast across the boundary. The crosshair should follow the same pupil as the wearer looks around. [Other detectors](eyegaze/vision.py) handle different optics.
+2. **Match the head angle.** The [ESP32](firmware/EyeIMU) streams a timestamp and six acceleration and rotation readings. [IMU processing](eyegaze/imu.py) estimates gyro bias at rest, integrates rotation and uses gravity to correct pitch and roll. Studio matches the frame and pose using host arrival times. Yaw can drift.
+3. **Learn where the eye points.** During training, [the fit](eyegaze/fit.py) uses stable gaze samples and screen targets expressed relative to the head. This separates head turns from pupil motion. The model lives in memory. A saved settings profile does not restore a previous fit.
+4. **Intersect the display.** The [gaze mapper](eyegaze/fit.py) rotates the predicted direction into screen coordinates and finds where the ray from the estimated eye position meets the display. The active panel width, height, viewing distance and eye offsets determine how that hit becomes a pixel.
+5. **Decide whether to move.** [Studio](eyegaze/studio.py) checks validation, freshness and signal quality. A lost pupil freezes movement. Sustained loss disarms output. The wearer must choose an output route and arm it explicitly. [Pointer control](eyegaze/control.py) handles motion and clicks.
+
+For example, keep looking at one icon and turn your head slightly right. Your eyes move left relative to the camera. The head rotation should offset that change and keep the pointer near the icon. Try this in Preview, then run **Recheck** to measure the error. See the [projection equations and limitations](docs/Blueprint.md#the-computation).
+
 ### The calibration experiment
 
 | Stage | What the wearer does | What Studio computes |
@@ -70,7 +84,7 @@ The camera and ESP32 connect to a computer or Raspberry Pi for processing. The d
 | BLE relative | Steer by looking away from the centre, then return to stop | Tilt, off |
 | BLE absolute | Map gaze to a compatible receiver's display | Tilt, dwell, off |
 
-Use **Preview** first. On Windows press **Esc** to pause. On the Pi use **Pause output** or Ctrl+C. BOOT on the running ESP32 stops Bluetooth reports. USB carries serial traffic. Receiver support for absolute input varies.
+Use **Preview** first. After the five-point check passes, select **Windows** with clicks **Off**. Apply settings, look at an empty window for at least 0.4 seconds and press **F8** to arm. **Esc** pauses output on Windows. Test the stop control before adding dwell or tilt clicks. On the Pi use **Pause output** or Ctrl+C. BOOT on the running ESP32 stops Bluetooth reports. USB carries serial traffic. Receiver support for absolute input varies.
 
 ## Research and validation
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 412" fill="none" role="img" aria-labelledby="name detail">
+<title id="name">The EyeGaze research frame</title><desc id="detail">Concept drawing of glasses with a camera under the lens facing the eye and a motion sensor attached to a temple.</desc>
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop stop-color="#83f9dc" stop-opacity=".26"/><stop offset=".45" stop-color="#6bccc9" stop-opacity=".04"/><stop offset=".72" stop-color="#7bfeee" stop-opacity=".16"/><stop offset="1" stop-color="#84ffdc" stop-opacity=".08"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".2" y2="1"><stop stop-color="#f0fff8"/><stop offset=".4" stop-color="#bae3e2"/><stop offset="1" stop-color="#6fa5b5"/></linearGradient>
+  <pattern id="fine" height="26" width="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#88c5cb" stroke-opacity=".15"/><circle cx="1" cy="1" r="1" fill="#8accd0" opacity=".45"/></pattern>
+  <g id="lens">
+    <path id="shape" d="M0 11Q0 -3 45 -4L148 -3Q193 -2 192 22L182 89Q176 133 130 135H55Q19 135 12 89Z"/>
+    <use href="#shape" transform="translate(6 -6)" stroke="#46848e" stroke-width="7"/>
+    <use href="#shape" fill="url(#glass)" stroke="url(#rim)" stroke-width="8"/>
+    <path d="M12 12Q72 3 177 13M24 85Q30 123 59 124H120" stroke="#a4ded6" opacity=".52" stroke-width="1.5"/>
+    <path d="M53 23L37 66M65 23L54 51" stroke="#c7e8e6" opacity=".35" stroke-width="2"/>
+  </g>
+</defs>
+<rect width="620" height="412" fill="url(#fine)"/>
+<g stroke="#74afbe" opacity=".48"><path d="M18 30V18H30M590 18H602V30M18 382V394H30M590 394H602V382"/><path d="M38 278L567 76M52 356L559 161" stroke-dasharray="4 9"/></g>
+<g transform="translate(63 186) rotate(-8)" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 10L118 -62Q154 -83 209 -66L241 -55M422 10L512 -50Q532 -62 546 -35L554 -12" stroke="#558b99" stroke-width="14"/>
+  <path d="M0 6L118 -66Q154 -87 209 -70L241 -59M422 6L512 -54Q532 -66 546 -39L554 -16" stroke="#9dced4" stroke-width="5"/>
+  <use href="#lens"/><use href="#lens" x="236"/>
+  <path d="M190 24Q211 5 237 24M190 35Q211 20 237 35" stroke="url(#rim)" stroke-width="6"/>
+  <g transform="translate(431 -15) rotate(-28)">
+    <rect x="-7" y="-16" width="57" height="32" rx="4" fill="#0e5856" stroke="#5cf6c8" stroke-width="2"/>
+    <rect x="9" y="-10" width="21" height="21" rx="3" fill="#0f2939" stroke="#92f7e2"/>
+    <path d="M-2 -10V10M37 -10V10M44 -10V10" stroke="#95efd5" stroke-width="3" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(93 61)" stroke="#72f4cd">
+    <path d="M-45 0Q0 -44 45 0Q0 44 -45 0Z" stroke-width="2"/>
+    <circle r="16" stroke-width="2"/><circle r="7" fill="#72f4cd"/>
+    <path d="M-56 0H-35M35 0H56M0 -34V-14M0 14V34" opacity=".7"/>
+    <path d="M-34 67L0 0L34 67" stroke-dasharray="3 4"/>
+  </g>
+  <g transform="translate(93 130)">
+    <rect x="-33" y="-17" width="66" height="37" rx="7" fill="#125054" stroke="#7ff6cd" stroke-width="2"/>
+    <circle r="15" stroke="#bafee8" fill="#10263b" stroke-width="2"/><circle r="9" stroke="#69eec8"/><circle r="4" fill="#73f5d0"/>
+    <path d="M-25 0H-22M22 0H25" stroke="#baffea" stroke-width="4"/>
+  </g>
+  <path d="M273 86L309 50L350 82L393 42" stroke="#91d0dd" stroke-dasharray="3 5"/>
+  <g fill="#99d8df"><circle cx="273" cy="86" r="4"/><circle cx="309" cy="50" r="4"/><circle cx="350" cy="82" r="4"/></g>
+  <circle cx="393" cy="42" r="5" fill="#ffbd70"/><circle cx="393" cy="42" r="11" stroke="#ffbd70"/>
+</g>
+<g stroke="#69f4c7" stroke-width="1.5"><path d="M173 323V352H210M496 91L451 46H411"/></g>
+<g fill="#8df6d7" font-family="Consolas, monospace" font-size="17"><text x="225" y="358">01 / Eye camera</text><text x="397" y="51" text-anchor="end">02 / MPU6050</text></g>
+</svg>

@@ -1,5 +1,7 @@
 # Installation and calibration
 
+**Setting up one Windows PC?** Follow the [illustrated project overview](https://17vrdnyk.github.io/EyeGaze-Studio/) and [first Windows session](Windows.md) for PowerShell commands, port checks, firmware upload, calibration and the first click.
+
 [Overview](../README.md) · [Hardware checklist](Hardware.md) · [Research methods](Blueprint.md) · [Target board](../Target%20screen.html)
 
 ## Try it without the headset
