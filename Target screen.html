@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>EyeGaze · Paired display</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:16px/1.55 system-ui,sans-serif;margin:0;color:#e2f1f4;background:#0c1d2a;overflow:hidden}
+main{max-width:620px;margin:7vh auto;padding:0 22px}
+button{font:inherit;font-weight:600;background:#72e3c0;color:#173243;border:0;padding:12px 22px;border-radius:8px;cursor:pointer}
+#board{position:fixed;inset:0;background:#0c1d2a;overflow:hidden}
+b{position:absolute;width:1px;height:1px}
+b::before{content:"";position:absolute;width:clamp(12px,2.2vmin,24px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,white 23%,transparent 25%,transparent 45%,currentColor 48% 65%,transparent 68%)}
+span{font-size:clamp(11px,2vmin,21px);position:absolute;white-space:nowrap}
+em{color:#72e3c0;font-style:normal}small{position:absolute;top:4%;left:50%;transform:translateX(-50%);color:#adbeca;font-size:clamp(10px,1.4vmin,14px)}
+</style></head>
+<body><main><h1>Paired display</h1><p>Open this page on the device you plan to control. In EyeGaze Studio enable <em>Use separate target page</em> and enter this display's measurements.</p>
+<p>The operator reads out each number. Look at the centre of its dot and hold still. The operator presses Space on the processing computer to begin sampling.</p>
+<p>Use 1–13 for calibration, 14–16 for realignment and 17–21 for validation. Press Esc to exit full screen.</p>
+<button id="start">Show targets in full screen</button><p id="note"></p></main>
+<div id="board" hidden></div>
+<script>
+const dots=[[0,0],[.5,0],[1,0],[.25,.25],[.75,.25],[0,.5],[.5,.5],[1,.5],[.25,.75],[.75,.75],[0,1],[.5,1],[1,1],[.15,.22],[.85,.22],[.5,.82],[.39,.46],[.81,.16],[.19,.84],[.83,.78],[.17,.15]];
+const board=document.getElementById('board');
+function draw(){
+ board.replaceChildren();
+ dots.forEach(([x,y],i)=>{
+  const b=document.createElement('b'),n=document.createElement('span');
+  n.textContent=i+1;
+  b.style.cssText='left:'+x*(innerWidth-1)+'px;top:'+y*(innerHeight-1)+'px;color:'+(i<13?'#73e6d4':i<16?'#ffba82':'#b9b4ff');
+  n.style[x>.65?'right':'left']='max(9px,1.55vmin)';
+  n.style.transform='translateY('+(y===1?'-105%':y===0?'0':'-50%')+')';
+  b.append(n);board.append(b)
+ });
+ const size=document.createElement('small');
+ size.textContent=Math.round(innerWidth*devicePixelRatio)+' × '+Math.round(innerHeight*devicePixelRatio)+' px';board.append(size)
+}
+document.getElementById('start').onclick=async()=>{
+ try{board.hidden=false;await board.requestFullscreen();draw()}
+ catch{board.hidden=true;document.getElementById('note').textContent='Full screen unavailable. Use a compatible browser on the device.'}
+};
+window.onresize=draw;document.onfullscreenchange=()=>{board.hidden=!document.fullscreenElement;if(!board.hidden)draw()};
+</script></body></html>

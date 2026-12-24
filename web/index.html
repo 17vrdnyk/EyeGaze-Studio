@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EyeGaze Studio</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside>
+<div class="brand"><svg viewBox="0 0 38 38" width="38" aria-hidden="true"><path d="M2 19Q19 -5 36 19Q19 43 2 19Z" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="19" cy="19" r="7.5" fill="currentColor"/><circle cx="22" cy="16" r="2" fill="#132431"/></svg>EyeGaze<span>6</span></div>
+<div class="label side">Workspace</div>
+<nav id="nav"></nav>
+<div id="linkBox"><div class="label side">Device link</div>
+<div class="device"><i id="ledCam"></i>Eye camera<b id="camLink"></b></div>
+<div class="device"><i id="ledIMU"></i>MPU6050<b id="imuLink"></b></div>
+<div class="device"><i id="ledBle"></i>BLE HID<b id="bleLink"></b></div>
+</div>
+<button class="exit" id="shutdown">End session</button>
+</aside>
+<main>
+<header><div><div class="label" id="kicker">One camera / MPU6050</div><h1 id="title">Live monitor</h1></div>
+<div class="row wrap"><span class="chip" id="mode">Starting</span><button id="switch">Connect devices</button><button id="stop" title="Pause all output immediately" class="danger">Pause output</button></div></header>
+<div class="notice" id="notice" role="status"></div>
+<section class="page" id="overview">
+<div class="grid2">
+<article class="camera"><div class="heading"><h2>Eye camera</h2><span class="tag" id="sourceLabel"></span></div>
+<div class="view"><img id="eye" alt="Inward eye camera or generated eye pattern"><div id="crosshair"></div><span id="coords">Waiting for signal</span><span id="frameSize">640 × 480</span></div>
+<div class="numbers"><div>Feature score<strong id="score">—</strong></div><div>Image level<strong id="light">—</strong></div><div>Detector time<strong id="ms">—</strong></div></div>
+</article>
+<article><div class="heading"><h2>Gaze on display</h2><span class="tag" id="screenSize">—</span></div>
+<div class="map" id="map"><canvas id="grid"></canvas><span id="mapCaption">Calibration needed</span></div>
+<div class="numbers"><div>Horizontal<strong id="sx">—</strong></div><div>Vertical<strong id="sy">—</strong></div><div>Input rate<strong id="fps">—</strong></div></div>
+</article>
+</div>
+<div class="actions"><div><div id="statusText">Ready for calibration</div><small id="statusSub"></small></div>
+<div class="row wrap"><button data-go="calibration">Details</button><button data-start="fit" class="primary">Calibrate · 13 points</button><button id="arm">Arm output</button></div></div>
+<div class="grid2">
+<article><div class="heading"><h2>Head orientation</h2><button class="link" data-go="motion">Inspect IMU →</button></div>
+<div class="numbers angles"><div>Yaw<strong id="yaw">—</strong></div><div>Pitch<strong id="pitch">—</strong></div><div>Roll<strong id="roll">—</strong></div></div>
+<canvas id="trend" class="trace"></canvas></article>
+<article><div class="heading"><h2>Seat estimate</h2><span class="tag" id="seatSource">Initial values</span></div>
+<div class="numbers"><div>Right<strong id="seatX">—</strong></div><div>Down<strong id="seatY">—</strong></div><div>Distance<strong id="seatZ">—</strong></div></div>
+<p>Head turns update continuously. Use three targets after sliding or leaning.</p>
+<div class="row wrap"><button data-start="align">Realign seat</button><button id="move" class="link">Simulate a seat change</button></div>
+</article></div></section>
+<section class="page" id="calibration" hidden>
+<div class="grid2">
+<article><div class="heading"><h2>Target layout</h2><span class="tag">13 fixations</span></div>
+<canvas id="layout"></canvas>
+<p>Face the centre when the IMU starts. Look at the centre of each dot. The eight edge targets sit on the exact screen boundary.</p>
+<div class="row wrap"><button class="primary" data-start="fit">Start calibration</button><button data-start="align">Realign seat</button><button data-start="check">Recheck</button></div>
+</article>
+<article><div class="heading"><h2>Independent check</h2><span class="tag" id="verdict">Pending</span></div>
+<div class="numbers"><div>Median<strong id="med">—</strong></div><div>Worst<strong id="worst">—</strong></div><div>Training MSE<strong id="loss">—</strong></div></div>
+<table><thead><tr><th>Point</th><th>Current error</th><th>Initial seat</th></tr></thead><tbody id="errors"></tbody></table>
+<p id="checkMessage"></p><button id="download">Export check CSV</button>
+</article></div>
+<article><div class="heading"><h2>Alignment quality</h2><span class="tag" id="capLabel"></span></div>
+<div class="numbers"><div>Window resets<strong id="resets">—</strong></div><div>Seat fit RMS<strong id="rms">—</strong></div><div>Median improvement<strong id="gain">—</strong></div></div>
+<p id="explain"></p><p>Improvement compares the original and tested seat on the same five fixations. A positive value means lower median error. Seat fit RMS measures agreement between the three alignment rays.</p></article>
+<div class="settings" id="calForm"></div></section>
+<section class="page" id="optics" hidden><div class="grid2"><article><div class="heading"><h2>Processed image</h2><span class="tag" id="optLabel"></span></div><div class="view"><img id="optic" alt="Processed eye preview"><div id="opticCross"></div></div><canvas id="hist"></canvas><small>Pixel intensity from black to white</small></article>
+<article><h2>Choose a consistent feature</h2><p><b>Orlosky</b> searches a dark patch at three thresholds and checks the pupil rim. Increase the search inset to exclude dark lens borders. The outline shows the ellipse that was fitted.</p><p><b>Pupil</b> fits a dark enclosed ellipse. Use a visible dark pupil with a clear rim.</p><p><b>Ring</b> uses five or six compact reflections visible in some of the original archive photographs.</p><p><b>ONNX</b> follows the iris box with the optional original model. Install the extra dependencies first.</p><p>Use ambient light or a professionally assessed illumination system. Adjust image processing here. The app never changes emitter power.</p></article></div><article><div class="heading"><h2>Signal check</h2><span class="tag" id="algo"></span></div>
+<div class="numbers"><div>Feature coverage<strong id="cover">—</strong></div><div>Frame age<strong id="age">—</strong></div><div>Processing<strong id="cost">—</strong></div></div>
+<p id="advice"></p><p>Coverage counts detections above your score threshold over the last 100 frames. Check the actual crosshair at centre and all four corners.</p></article>
+<div class="settings" id="camForm"></div></section>
+<section class="page" id="motion" hidden><article><div class="heading"><h2>Motion signals</h2><span class="tag" id="baseline"></span></div>
+<table><thead><tr><th>Stream</th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody id="sensors"></tbody></table>
+<div class="numbers"><div>Jerk<strong id="jerk">—</strong></div><div>Residual acceleration<strong id="resid">—</strong></div><div>Tilt state<strong id="gesture">—</strong></div></div>
+<canvas class="trace" id="band"></canvas><div class="legend">Filtered acceleration · X / Y / Z in g</div></article>
+<article><div class="heading"><h2>Serial diagnostics</h2><button id="rescan">Refresh ports</button></div>
+<div class="numbers"><div>Port<strong id="portName">—</strong></div><div>Sample rate<strong id="hz">—</strong></div><div>Rejected packets<strong id="invalid">—</strong></div></div>
+<p id="portList"></p><p id="imuAdvice"></p><button id="reconnect">Reconnect and zero</button><p>Face forward and hold still. Reconnecting clears calibration and always pauses output.</p></article><div class="settings" id="imuForm"></div></section>
+<section class="page" id="output" hidden><div class="grid2"><article><div class="heading"><h2>Bluetooth mouse</h2><span class="tag" id="bleBadge"></span></div><p id="bleHelp"></p><button id="pair">Advertise for 60 s</button><p>Select Pair on your own target device. Check the selected firmware profile and confirm the receiver before arming.</p></article>
+<article><h2>Output safeguards</h2><p><b>Windows</b> sends absolute positions to the local primary monitor. F8 toggles output and Esc pauses it.</p><p><b>Relative</b> steers a paired mouse with gaze direction. Look near centre to stop. Tilt clicks are optional.</p><p><b>Absolute</b> needs a compatible host showing the same calibrated screen. Target support varies.</p></article></div>
+<div class="settings" id="outForm"></div></section>
+<section class="page" id="session" hidden><div class="grid2"><article><h2>Session events</h2><div id="log"></div></article>
+<article><h2>Settings and profiles</h2><p>Export your measured geometry, detector and interaction settings. Calibration must be repeated after the glasses move on your face.</p><div class="row wrap"><button id="export">Save profile</button><button id="import">Load profile</button><input hidden id="file" type="file" accept=".json"><button id="reset">Restore defaults</button></div><p>Live camera frames stay in memory. Calibration is session-only. Completed validation checks are saved under results, separated by hardware and simulation.</p><p>The simulator generates its own eye pattern locally. No participant recordings are included.</p></article></div></section>
+<div class="savebar" hidden id="savebar"><span>Settings changed · Applying sensor settings resets calibration</span><div class="row"><button id="undo">Discard</button><button class="primary" id="save">Apply settings</button></div></div>
+<footer>EyeGaze Studio 6 &nbsp; / &nbsp; Local processing <span id="transport">Pointer off</span></footer>
+</main>
+<div id="toast" hidden role="alert"></div>
+<div id="stage" hidden><div id="target"></div><div id="hint"><strong id="phase"></strong><div id="cue"></div><button id="capture" hidden>Capture this point</button><br><progress id="progress" max="1"></progress><br><button id="cancel">Cancel</button></div></div>
+<script src="app.js"></script>
+</body></html>
+

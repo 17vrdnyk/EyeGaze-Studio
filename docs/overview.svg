@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="356" viewBox="0 0 1200 356" role="img" aria-labelledby="title desc">
+<title id="title">EyeGaze Studio</title>
+<desc id="desc">Wearable gaze control. The eyewear pairs one eye camera with an inertial sensor. Thirteen display targets train gaze mapping.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="0.3"><stop stop-color="#0c1e30"/><stop offset="1" stop-color="#103749"/></linearGradient>
+  <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#327578" stop-opacity=".5"/><stop offset="1" stop-color="#112b42" stop-opacity=".1"/></linearGradient>
+  <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#75cfe0" stroke-opacity=".12"/></pattern>
+  <g id="lens"><path d="M0 6Q4 -5 43 -6H140Q177 -5 178 14L172 75Q166 117 133 120H50Q18 119 11 80Z" fill="url(#glass)" stroke="#b4eae6" stroke-width="6"/><path d="M13 12Q86 3 165 13" stroke-width="2" stroke="#659799" fill="none"/></g>
+</defs>
+<rect width="1200" height="356" fill="url(#bg)" rx="16"/>
+<path fill="url(#grid)" d="M563 0H1185Q1200 0 1200 15V341Q1200 356 1185 356H563Z"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="57" y="72" font-weight="700" font-size="16" letter-spacing="3.4" fill="#72e6d2">WEARABLE GAZE CONTROL</text>
+<text x="53" y="158" font-weight="700" font-size="69" letter-spacing="-2.1" fill="#f2fbfc">EyeGaze Studio</text>
+<text x="57" y="212" font-size="24" fill="#c2d9e0">One eye camera. Head motion sensing.</text>
+<text x="57" y="246" font-size="24" fill="#c2d9e0">A pointer controlled by gaze.</text>
+<path d="M57 291H86" stroke="#62e4c7" stroke-width="3"/>
+<text x="99" y="298" font-size="17" letter-spacing="1.4" fill="#81ebd2">OPENCV   /   MPU6050   /   BLE HID</text>
+<g transform="translate(639 128) rotate(-5 170 65)">
+<path d="M0 6L65 -46Q90 -61 119 -53L176 -42M409 2L464 -40Q482 -52 503 -36L513 -20" stroke="#67aab4" fill="none" stroke-width="8" stroke-linecap="round"/>
+<use href="#lens"/><use href="#lens" x="225"/>
+<path d="M176 20Q202 0 226 20M176 27Q202 9 226 27" stroke="#c7efea" fill="none" stroke-width="5"/>
+<g fill="none" stroke="#68e9d1"><path d="M39 54Q90 4 142 54Q90 105 39 54Z" stroke-width="2.6"/>
+<circle cx="90" cy="54" r="20" stroke-width="2.5"/><circle cx="90" cy="54" r="7" fill="#68e9d1"/>
+<path d="M90 17V31M90 77V91M52 54H66M114 54H128" stroke-width="2"/></g>
+<rect x="-11" y="21" width="45" height="34" rx="7" fill="#0d2535" stroke="#ffc472" stroke-width="3"/><circle cx="12" cy="38" r="10" fill="none" stroke="#ffc472" stroke-width="3"/>
+<rect x="386" y="2" width="44" height="27" rx="5" fill="#0d2535" stroke="#ffc472" stroke-width="3"/>
+<path d="M395 10H409V21H418M422 10H416" fill="none" stroke="#ffc472" stroke-width="2"/>
+<g transform="translate(263 24)" stroke-width="1" stroke="#608993"><path d="M0 0H105V62H0Z M52.5 0V62M0 31H105" fill="none"/>
+<circle cx="0" cy="0" r="4" stroke="none" fill="#78efd4"/><circle cx="52.5" cy="0" r="4" stroke="none" fill="#78efd4"/><circle cx="105" cy="0" r="4" stroke="none" fill="#78efd4"/><circle cx="26.25" cy="15.5" r="4" stroke="none" fill="#78efd4"/><circle cx="78.75" cy="15.5" r="4" stroke="none" fill="#78efd4"/><circle cx="0" cy="31" r="4" stroke="none" fill="#78efd4"/><circle cx="52.5" cy="31" r="4" stroke="none" fill="#78efd4"/><circle cx="105" cy="31" r="4" stroke="none" fill="#78efd4"/><circle cx="26.25" cy="46.5" r="4" stroke="none" fill="#78efd4"/><circle cx="78.75" cy="46.5" r="4" stroke="none" fill="#78efd4"/><circle cx="0" cy="62" r="4" stroke="none" fill="#78efd4"/><circle cx="52.5" cy="62" r="4" stroke="none" fill="#78efd4"/><circle cx="105" cy="62" r="4" stroke="none" fill="#78efd4"/></g>
+</g>
+<g stroke="#fac477" fill="none" stroke-width="1.4"><path d="M648 201V284H693M1044 117V54H989"/></g>
+<g font-size="15" fill="#ffd299" letter-spacing="2" font-weight="600"><text x="704" y="289">EYE CAMERA</text><text x="889" y="59">MPU6050</text></g>
+</g></svg>
